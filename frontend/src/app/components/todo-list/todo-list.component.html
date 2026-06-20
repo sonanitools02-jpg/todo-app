@@ -1,0 +1,297 @@
+﻿<div class="container mt-4">
+
+  <!-- Page title -->
+  <div class="text-center mb-4">
+    <h1 class="page-title">
+      <i class="fas fa-clipboard-list me-2"></i>My To-Do List
+    </h1>
+    <p class="page-subtitle">Stay organized, get things done</p>
+  </div>
+
+  <!-- Statistics Dashboard Cards -->
+  <div class="row g-3 mb-4 stats-row">
+    <div class="col-6 col-md-3">
+      <div class="stat-card stat-total">
+        <div class="stat-icon"><i class="fas fa-list"></i></div>
+        <div class="stat-content">
+          <div class="stat-value">{{ totalCount() }}</div>
+          <div class="stat-label">Total</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card stat-pending">
+        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+        <div class="stat-content">
+          <div class="stat-value">{{ remainingCount() }}</div>
+          <div class="stat-label">Pending</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card stat-completed">
+        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-content">
+          <div class="stat-value">{{ completedCount() }}</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card stat-high">
+        <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="stat-content">
+          <div class="stat-value">{{ highPriorityCount() }}</div>
+          <div class="stat-label">High Priority</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  @if (totalCount() > 0) {
+    <div class="progress-section mb-4">
+      <div class="d-flex justify-content-between mb-1">
+        <span class="text-light"><i class="fas fa-chart-line me-2 text-goldenrod"></i>Completion Progress</span>
+        <span class="text-goldenrod fw-bold">{{ completionRate() }}%</span>
+      </div>
+      <div class="progress custom-progress">
+        <div class="progress-bar progress-bar-striped progress-bar-animated"
+             [style.width.%]="completionRate()"
+             role="progressbar"></div>
+      </div>
+    </div>
+  }
+
+  <!-- Error banner -->
+  @if (error()) {
+    <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+      <span><i class="fas fa-exclamation-triangle me-2"></i>{{ error() }}</span>
+      <button (click)="error.set(null)" class="btn-close btn-close-white" aria-label="Close"></button>
+    </div>
+  }
+
+  <!-- Search + Sort Row -->
+  <div class="row g-2 mb-3">
+    <div class="col-md-8">
+      <div class="input-group search-group">
+        <span class="input-group-text search-icon">
+          <i class="fas fa-search"></i>
+        </span>
+        <input type="text"
+               [ngModel]="searchTerm()"
+               (ngModelChange)="onSearchChange($event)"
+               placeholder="Search tasks by title or description... (Ctrl+F)"
+               class="form-control search-input">
+        @if (searchTerm()) {
+          <button (click)="clearSearch()" class="btn btn-clear-search" type="button">
+            <i class="fas fa-times"></i>
+          </button>
+        }
+      </div>
+    </div>
+    <div class="col-md-4">
+      <select [ngModel]="sortOption()"
+              (ngModelChange)="onSortChange($event)"
+              class="form-select sort-select">
+        @for (option of sortOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- Filter buttons -->
+  <div class="btn-group w-100 mb-3" role="group">
+    <button (click)="setFilter('all')"
+            [class.active]="currentFilter() === 'all'"
+            class="btn btn-filter">
+      <i class="fas fa-list me-1"></i>All <span class="filter-count">({{ totalCount() }})</span>
+    </button>
+    <button (click)="setFilter('pending')"
+            [class.active]="currentFilter() === 'pending'"
+            class="btn btn-filter">
+      <i class="fas fa-hourglass-half me-1"></i>Pending <span class="filter-count">({{ remainingCount() }})</span>
+    </button>
+    <button (click)="setFilter('completed')"
+            [class.active]="currentFilter() === 'completed'"
+            class="btn btn-filter">
+      <i class="fas fa-check me-1"></i>Completed <span class="filter-count">({{ completedCount() }})</span>
+    </button>
+  </div>
+
+  <!-- Add new todo button -->
+  @if (!isAdding()) {
+    <button (click)="showAddForm()" class="btn btn-add-task w-100 mb-3">
+      <i class="fas fa-plus me-2"></i>Add New Task <span class="shortcut-hint">(Ctrl+N)</span>
+    </button>
+  }
+
+  <!-- Add new todo form -->
+  @if (isAdding()) {
+    <div class="card form-card mb-3 animate-slide-down">
+      <div class="card-body">
+        <h5 class="card-title text-goldenrod mb-3">
+          <i class="fas fa-plus-circle me-2"></i>Add New Task
+        </h5>
+        <input type="text"
+               [(ngModel)]="newTitle"
+               (keydown.enter)="onAddTitleEnter()"
+               (keydown.escape)="cancelAdd()"
+               placeholder="What needs to be done? (Enter to save, Esc to cancel)"
+               class="form-control mb-2">
+        <textarea [(ngModel)]="newDescription"
+                  (keydown.escape)="cancelAdd()"
+                  placeholder="Description (optional)"
+                  class="form-control mb-2" rows="2"></textarea>
+        <div class="row g-2 mb-2">
+          <div class="col-md-6">
+            <select [(ngModel)]="newPriority" class="form-select">
+              @for (p of priorities; track p) {
+                <option [value]="p">{{ p }} Priority</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-6">
+            <input type="date" [(ngModel)]="newDueDate" class="form-control">
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button (click)="addTodo()" [disabled]="!newTitle.trim()" class="btn btn-success">
+            <i class="fas fa-save me-1"></i>Save Task
+          </button>
+          <button (click)="cancelAdd()" class="btn btn-danger">
+            <i class="fas fa-times me-1"></i>Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Loading state (skeleton) -->
+  @if (loading()) {
+    <div class="task-list">
+      @for (item of [1,2,3]; track item) {
+        <div class="skeleton-task">
+          <div class="skeleton-checkbox"></div>
+          <div class="skeleton-content">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-line skeleton-desc"></div>
+            <div class="skeleton-line skeleton-meta"></div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Todo list -->
+  @if (!loading()) {
+    @if (filteredTodos().length === 0) {
+      <div class="empty-state text-center py-5">
+        @if (searchTerm()) {
+          <i class="fas fa-search empty-icon animate-float"></i>
+          <p class="mt-3">No tasks match "<strong>{{ searchTerm() }}</strong>"<br>Try a different search term.</p>
+        } @else {
+          <i class="fas fa-clipboard empty-icon animate-float"></i>
+          <p class="mt-3">No tasks found.<br>Add your first task to get started!</p>
+        }
+      </div>
+    } @else {
+      <div class="task-list">
+
+        @for (todo of filteredTodos(); track todo.id) {
+          <div class="task-item animate-fade-in"
+               [class.task-completed]="todo.isCompleted"
+               [class.task-overdue]="isOverdue(todo)">
+
+            <!-- Normal view -->
+            @if (!isEditing(todo.id)) {
+              <div class="d-flex align-items-start gap-3">
+
+                <div class="form-check pt-1">
+                  <input type="checkbox" [checked]="todo.isCompleted"
+                         (change)="toggleComplete(todo)"
+                         class="form-check-input task-checkbox">
+                </div>
+
+                <div class="flex-grow-1">
+                  <div class="task-title">{{ todo.title }}</div>
+                  @if (todo.description) {
+                    <div class="task-desc">{{ todo.description }}</div>
+                  }
+                  <div class="task-meta mt-2">
+                    <span class="badge priority-badge" [class]="getPriorityClass(todo.priority)">
+                      <i class="fas {{ getPriorityIcon(todo.priority) }} me-1"></i>{{ todo.priority }}
+                    </span>
+                    @if (todo.dueDate) {
+                      <span class="meta-item" [class.text-danger]="isOverdue(todo)" [class.text-info]="!isOverdue(todo)">
+                        <i class="fas fa-calendar me-1"></i>{{ todo.dueDate | date:'MMM d, y' }}
+                        @if (isOverdue(todo)) {
+                          <span class="overdue-badge">OVERDUE</span>
+                        }
+                      </span>
+                    }
+                    <span class="meta-item text-muted">
+                      <i class="fas fa-history me-1"></i>{{ todo.createdAt | date:'MMM d, y' }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="task-actions">
+                  <button (click)="startEdit(todo)" class="btn btn-sm btn-edit" title="Edit">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button (click)="deleteTodo(todo.id)" class="btn btn-sm btn-delete" title="Delete">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            }
+
+            <!-- Edit view -->
+            @if (isEditing(todo.id)) {
+              <div class="edit-form">
+                <h6 class="text-goldenrod mb-3">
+                  <i class="fas fa-edit me-2"></i>Edit Task
+                </h6>
+                <input type="text"
+                       [(ngModel)]="editTitle"
+                       (keydown.enter)="onSaveEditEnter()"
+                       (keydown.escape)="cancelEdit()"
+                       class="form-control mb-2" placeholder="Title">
+                <textarea [(ngModel)]="editDescription"
+                          (keydown.escape)="cancelEdit()"
+                          class="form-control mb-2" placeholder="Description" rows="2"></textarea>
+                <div class="row g-2 mb-2">
+                  <div class="col-md-6">
+                    <select [(ngModel)]="editPriority" class="form-select">
+                      @for (p of priorities; track p) {
+                        <option [value]="p">{{ p }} Priority</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="date" [(ngModel)]="editDueDate" class="form-control">
+                  </div>
+                </div>
+                <div class="form-check mb-2">
+                  <input type="checkbox" [(ngModel)]="editIsCompleted" class="form-check-input" id="editCompleted-{{todo.id}}">
+                  <label class="form-check-label" for="editCompleted-{{todo.id}}">Mark as completed</label>
+                </div>
+                <div class="d-flex gap-2">
+                  <button (click)="saveEdit(todo.id)" [disabled]="!editTitle.trim()" class="btn btn-success">
+                    <i class="fas fa-save me-1"></i>Save
+                  </button>
+                  <button (click)="cancelEdit()" class="btn btn-danger">
+                    <i class="fas fa-times me-1"></i>Cancel
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+      </div>
+    }
+  }
+</div>

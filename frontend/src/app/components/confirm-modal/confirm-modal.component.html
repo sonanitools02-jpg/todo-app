@@ -1,0 +1,19 @@
+﻿@if (isVisible() && options()) {
+  <div class="modal-backdrop animate-fade-in" (click)="reject()">
+    <div class="modal-dialog-custom animate-scale-in" (click)="$event.stopPropagation()">
+      <div class="modal-icon" [style.color]="getIconColor(options()?.type)">
+        <i class="fas {{ getIcon(options()?.type) }}"></i>
+      </div>
+      <h4 class="modal-title">{{ options()?.title }}</h4>
+      <p class="modal-message">{{ options()?.message }}</p>
+      <div class="modal-actions">
+        <button (click)="reject()" class="btn btn-cancel">
+          <i class="fas fa-times me-1"></i>{{ options()?.cancelText || 'Cancel' }}
+        </button>
+        <button (click)="accept()" class="btn btn-confirm" [class.btn-danger]="options()?.type === 'danger'">
+          <i class="fas fa-check me-1"></i>{{ options()?.confirmText || 'Confirm' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,20 @@
+﻿# ─── Backend (.NET) ────────────────────────────────────────
+backend/**/bin/
+backend/**/obj/
+backend/**/*.user
+backend/**/.vs/
+backend/**/launchSettings.json
+backend/TodoApi/appsettings.json
+
+# ─── Frontend (Angular) ────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.vscode/
+
+# ─── OS / Editor ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+*.swp

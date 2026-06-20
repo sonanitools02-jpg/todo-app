@@ -1,0 +1,74 @@
+﻿<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Todo List App</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── DARK THEME (default) ─── */
+    [data-theme="dark"] {
+      --bg-primary: #353935;
+      --bg-secondary: #212121;
+      --bg-tertiary: #2c2c2c;
+      --bg-quaternary: #333;
+      --text-primary: #ffffff;
+      --text-secondary: #aaaaaa;
+      --text-muted: #888888;
+      --accent-color: #daa520;
+      --accent-hover: #b8860b;
+      --border-color: #444444;
+      --border-soft: #3a3a3a;
+      --success-color: #4caf50;
+      --danger-color: #f44336;
+      --warning-color: #ff9800;
+      --info-color: #2196f3;
+      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      --input-bg: #2c2c2c;
+      --input-focus-bg: #333;
+    }
+
+    /* ─── LIGHT THEME ─── */
+    [data-theme="light"] {
+      --bg-primary: #f5f7fa;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f8f9fa;
+      --bg-quaternary: #e9ecef;
+      --text-primary: #212529;
+      --text-secondary: #495057;
+      --text-muted: #6c757d;
+      --accent-color: #b8860b;
+      --accent-hover: #daa520;
+      --border-color: #dee2e6;
+      --border-soft: #e9ecef;
+      --success-color: #28a745;
+      --danger-color: #dc3545;
+      --warning-color: #ffc107;
+      --info-color: #17a2b8;
+      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --input-bg: #ffffff;
+      --input-focus-bg: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <app-root></app-root>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

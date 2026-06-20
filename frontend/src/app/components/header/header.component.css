@@ -1,0 +1,7 @@
+﻿.bg-black { background-color: #333 !important; }
+.text-goldenrod { color: #daa520 !important; }
+.brand-font { font-family: 'Pacifico', cursive; font-size: 1.6rem; }
+.custom-navbar { padding: 12px 20px; border-bottom: 2px solid #daa520; }
+.navbar-nav .nav-link { color: #fff !important; padding: 8px 16px !important; border-bottom: 2px solid transparent; }
+.navbar-nav .nav-link:hover { color: #daa520 !important; }
+.navbar-nav .nav-link.active { font-weight: 700; border-bottom: 2px solid #daa520; }

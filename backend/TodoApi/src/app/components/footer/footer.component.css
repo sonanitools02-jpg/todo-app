@@ -1,0 +1,30 @@
+﻿.app-footer {
+  margin-top: 40px;
+  text-align: center;
+  padding: 18px;
+  background-color: #333;
+  border-top: 2px solid #daa520;
+}
+
+.app-footer p {
+  margin: 0;
+  color: #aaa;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 1rem;
+  word-spacing: 4px;
+}
+
+.app-footer strong {
+  color: #daa520;
+}
+
+.app-footer .tech-stack {
+  color: #666;
+  font-size: 0.85rem;
+  margin-left: 8px;
+}
+
+.app-footer i {
+  color: #daa520;
+}
